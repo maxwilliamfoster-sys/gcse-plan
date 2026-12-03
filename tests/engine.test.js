@@ -40,19 +40,26 @@ test('phases and weeks follow the study plan dates', () => {
   assert.equal(A.ttPhase('2027-06-20').p, 5);
 });
 
-test('a Monday has the bell-time periods with live Maths, Science and English', () => {
-  const A = load('2026-10-12');
-  const day = A.ttDay('2026-10-12');
-  const live = day.items.filter((it) => it.kind === 'live').map((it) => [it.start, it.sid]);
-  assert.deepEqual(j(live), [['11:00', 'maths'], ['11:45', 'science'], ['14:15', 'englang']]);
+test('a Monday has the Autumn 2 live lessons (Y10 English, Maths, Science, Y11 English) with Teams links', () => {
+  const A = load('2026-11-09');
+  const day = A.ttDay('2026-11-09');
+  const liveItems = day.items.filter((it) => it.kind === 'live');
+  const live = liveItems.map((it) => [it.start, it.sid]);
+  assert.deepEqual(j(live), [['09:45', 'englang'], ['11:00', 'maths'], ['11:45', 'science'], ['14:15', 'englang']]);
+  assert.ok(liveItems.every((it) => /^https:\/\/teams\.microsoft\.com\//.test(it.url)));
+  assert.equal(liveItems[0].url, liveItems[3].url); // Y10 and Y11 English share a link
   const self = day.items.filter((it) => it.kind === 'self').map((it) => it.sid);
-  assert.deepEqual(j(self), ['hist', 'german', 'science', 'maths', 'hist']);
+  assert.deepEqual(j(self), ['hist', 'german', 'maths', 'hist']);
+  // Autumn 2 ends 11 Dec: the week after is all self-study, Y10 English back to Science on Monday
+  const after = load('2026-12-14').ttDay('2026-12-14');
+  assert.equal(after.items.filter((it) => it.kind === 'live').length, 0);
+  assert.deepEqual(j(after.items.filter((it) => it.kind === 'self').map((it) => it.sid)), ['hist', 'german', 'science', 'maths', 'science', 'maths', 'englit', 'hist']);
   assert.equal(day.items[0].id, 'anki');
   assert.ok(day.items.some((it) => it.id === 'lunch' && it.start === '12:30'));
   assert.ok(day.items.some((it) => it.kind === 'blurt'));
   // focus + recipe + videos come through for self-study
   const h = day.items.find((it) => it.kind === 'self');
-  assert.match(h.focus, /Versailles/);
+  assert.match(h.focus, /Cuban Missile Crisis/);
   assert.ok(h.how.length >= 3);
   assert.ok(h.videos.length >= 1);
 });

@@ -53,22 +53,36 @@ const L = {
   app:['Your GCSE Plan app (flashcards)','https://maxwilliamfoster-sys.github.io/gcse-plan/'],
   anki:['Anki: your six subject decks (AnkiWeb for phone sync)','https://ankiweb.net/']
 };
+// Online school Autumn 2 timetable (2 Nov – 11 Dec 2026). ELAC is not attended (see SKIPPED).
 const WEEK = {
-  1:['hist','german','science','L:M','L:S','maths','L:E','hist'],
-  2:['german','englit','science','L:M','L:S','hist','L:E','german'],
+  1:['hist','german','L:Y10','L:M','L:S','maths','L:E','hist'],
+  2:['german','englit','L:Y10','L:M','L:S','hist','L:E','german'],
   3:['science','hist','L:ESS','maths','german','L:WRI','englit','science'],
-  4:['hist','science','german','L:M','L:S','maths','L:E','englang'],
+  4:['hist','science','L:Y10','L:M','L:S','maths','L:E','englang'],
   5:['englit','hist','german','science','maths','L:E','QUIZ','englang']
 };
+// Teams join links from the Autumn 2 timetable PDF. Y10 and Y11 English share one link.
+const TEAMS = 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_';
+const CTX_A = '%40thread.v2/0?context=%7b%22Tid%22%3a%22866418e9-c181-4c1a-bf6d-75bb3e6d4fe5%22%2c%22Oid%22%3a%2226980512-4a95-43cd-aab3-e1395cb0fca6%22%7d';
+const CTX_B = '%40thread.v2/0?context=%7b%22Tid%22%3a%22866418e9-c181-4c1a-bf6d-75bb3e6d4fe5%22%2c%22Oid%22%3a%2265ef8e4b-fdc0-40b8-822e-687d69c589d0%22%7d';
+const JOIN = {
+  english: TEAMS + 'NjU2M2JlMTUtY2U1Mi00MjRkLTg4OGMtOTBjMDRmYTlkZTk4' + CTX_A,
+  maths: TEAMS + 'N2M0NjMyMWEtODI4MC00N2ZiLThmNzItZWI3NDZiZGQ1ZGNh' + CTX_B,
+  science: TEAMS + 'MTJiOTliNDAtNDMxOS00YTYxLThkMjgtNTA4Y2I1NTQ4MGZj' + CTX_B,
+  essentials: TEAMS + 'ZjAwMDI3MjMtZjcxMS00YjdjLTllZGEtNzA1Nzc3MTcxNjIx' + CTX_A
+};
 const LIVE = {
-  M:{s:'maths', name:'KS4 Maths (online lesson)'},
-  S:{s:'science', name:'KS4 Science (online lesson)'},
-  E:{s:'englang', name:'Y11 English (online lesson)'},
-  ESS:{s:'englang', name:'English Essentials (online lesson)'},
+  M:{s:'maths', name:'KS4 Maths (online lesson)', url:JOIN.maths},
+  S:{s:'science', name:'KS4 Science (online lesson)', url:JOIN.science},
+  E:{s:'englang', name:'Y11 English (online lesson)', url:JOIN.english},
+  Y10:{s:'englang', name:'Y10 English (online lesson, revision)', url:JOIN.english},
+  ESS:{s:'englang', name:'English Essentials (online lesson)', url:JOIN.essentials},
   WRI:{s:'englang', name:'KS4 Writing (online lesson)'}
 };
 // Holiday replacement when there are no live lessons.
-const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, ESS:'englang', WRI:'englang'};
+const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, Y10:{1:'science',2:'englit',4:'german'}, ESS:'englang', WRI:'englang'};
+// Weekdays outside the Christmas holiday when the online school has no lessons (Autumn 2 ends 11 Dec).
+const NOLIVE = [['2026-12-12', '2026-12-18']];
 const BLOCK_TIMES = [['08:15','09:00'],['09:00','09:45'],['09:45','10:30'],['11:00','11:45'],['11:45','12:30'],['13:30','14:15'],['14:15','15:00'],['15:15','16:00']];
 const SKIPPED = {3:{1:'ELAC (not attending)'},4:{1:'ELAC (not attending)'},5:{6:'ELAC (not attending)'}}; // weekday -> block index (0-based) -> label
 const PLAN = {
@@ -173,5 +187,5 @@ const GUIDE = {
   topics:['P1 Q1–Q2 language','P1 Q3 structure','P1 Q4 evaluation','P1 Q5 descriptive','P1 Q5 narrative','P2 Q1–Q2 summary','P2 Q3 language','P2 Q4 compare perspectives','P2 Q5 viewpoint writing','Accuracy: punctuation & spelling']
  }
 };
-RG.tt = { LINKS: L, WEEK, LIVE, HOLI, TIMES: BLOCK_TIMES, SKIPPED, PLAN, HOW, GUIDE };
+RG.tt = { LINKS: L, WEEK, LIVE, HOLI, NOLIVE, TIMES: BLOCK_TIMES, SKIPPED, PLAN, HOW, GUIDE };
 })();

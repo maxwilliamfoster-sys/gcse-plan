@@ -44,8 +44,8 @@ html{color-scheme:light}
 html,body{background:var(--background);color:var(--foreground)}
 body{margin:0;font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-underline-offset:3px}
-p a,li a,.note a{color:var(--foreground);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 35%,transparent)}
+a:not(.btn){color:inherit;text-underline-offset:3px}
+:is(p,li,.note) a:not(.btn){color:var(--foreground);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 35%,transparent)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.012em;text-wrap:balance;line-height:1.2}
 h1{font-size:1.75rem} h2{font-size:1.15rem} h3{font-size:1.02rem}
@@ -2039,22 +2039,36 @@ const L = {
   app:['Your GCSE Plan app (flashcards)','https://maxwilliamfoster-sys.github.io/gcse-plan/'],
   anki:['Anki: your six subject decks (AnkiWeb for phone sync)','https://ankiweb.net/']
 };
+// Online school Autumn 2 timetable (2 Nov – 11 Dec 2026). ELAC is not attended (see SKIPPED).
 const WEEK = {
-  1:['hist','german','science','L:M','L:S','maths','L:E','hist'],
-  2:['german','englit','science','L:M','L:S','hist','L:E','german'],
+  1:['hist','german','L:Y10','L:M','L:S','maths','L:E','hist'],
+  2:['german','englit','L:Y10','L:M','L:S','hist','L:E','german'],
   3:['science','hist','L:ESS','maths','german','L:WRI','englit','science'],
-  4:['hist','science','german','L:M','L:S','maths','L:E','englang'],
+  4:['hist','science','L:Y10','L:M','L:S','maths','L:E','englang'],
   5:['englit','hist','german','science','maths','L:E','QUIZ','englang']
 };
+// Teams join links from the Autumn 2 timetable PDF. Y10 and Y11 English share one link.
+const TEAMS = 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_';
+const CTX_A = '%40thread.v2/0?context=%7b%22Tid%22%3a%22866418e9-c181-4c1a-bf6d-75bb3e6d4fe5%22%2c%22Oid%22%3a%2226980512-4a95-43cd-aab3-e1395cb0fca6%22%7d';
+const CTX_B = '%40thread.v2/0?context=%7b%22Tid%22%3a%22866418e9-c181-4c1a-bf6d-75bb3e6d4fe5%22%2c%22Oid%22%3a%2265ef8e4b-fdc0-40b8-822e-687d69c589d0%22%7d';
+const JOIN = {
+  english: TEAMS + 'NjU2M2JlMTUtY2U1Mi00MjRkLTg4OGMtOTBjMDRmYTlkZTk4' + CTX_A,
+  maths: TEAMS + 'N2M0NjMyMWEtODI4MC00N2ZiLThmNzItZWI3NDZiZGQ1ZGNh' + CTX_B,
+  science: TEAMS + 'MTJiOTliNDAtNDMxOS00YTYxLThkMjgtNTA4Y2I1NTQ4MGZj' + CTX_B,
+  essentials: TEAMS + 'ZjAwMDI3MjMtZjcxMS00YjdjLTllZGEtNzA1Nzc3MTcxNjIx' + CTX_A
+};
 const LIVE = {
-  M:{s:'maths', name:'KS4 Maths (online lesson)'},
-  S:{s:'science', name:'KS4 Science (online lesson)'},
-  E:{s:'englang', name:'Y11 English (online lesson)'},
-  ESS:{s:'englang', name:'English Essentials (online lesson)'},
+  M:{s:'maths', name:'KS4 Maths (online lesson)', url:JOIN.maths},
+  S:{s:'science', name:'KS4 Science (online lesson)', url:JOIN.science},
+  E:{s:'englang', name:'Y11 English (online lesson)', url:JOIN.english},
+  Y10:{s:'englang', name:'Y10 English (online lesson, revision)', url:JOIN.english},
+  ESS:{s:'englang', name:'English Essentials (online lesson)', url:JOIN.essentials},
   WRI:{s:'englang', name:'KS4 Writing (online lesson)'}
 };
 // Holiday replacement when there are no live lessons.
-const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, ESS:'englang', WRI:'englang'};
+const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, Y10:{1:'science',2:'englit',4:'german'}, ESS:'englang', WRI:'englang'};
+// Weekdays outside the Christmas holiday when the online school has no lessons (Autumn 2 ends 11 Dec).
+const NOLIVE = [['2026-12-12', '2026-12-18']];
 const BLOCK_TIMES = [['08:15','09:00'],['09:00','09:45'],['09:45','10:30'],['11:00','11:45'],['11:45','12:30'],['13:30','14:15'],['14:15','15:00'],['15:15','16:00']];
 const SKIPPED = {3:{1:'ELAC (not attending)'},4:{1:'ELAC (not attending)'},5:{6:'ELAC (not attending)'}}; // weekday -> block index (0-based) -> label
 const PLAN = {
@@ -2159,7 +2173,7 @@ const GUIDE = {
   topics:['P1 Q1–Q2 language','P1 Q3 structure','P1 Q4 evaluation','P1 Q5 descriptive','P1 Q5 narrative','P2 Q1–Q2 summary','P2 Q3 language','P2 Q4 compare perspectives','P2 Q5 viewpoint writing','Accuracy: punctuation & spelling']
  }
 };
-RG.tt = { LINKS: L, WEEK, LIVE, HOLI, TIMES: BLOCK_TIMES, SKIPPED, PLAN, HOW, GUIDE };
+RG.tt = { LINKS: L, WEEK, LIVE, HOLI, NOLIVE, TIMES: BLOCK_TIMES, SKIPPED, PLAN, HOW, GUIDE };
 })();
 
 /* Which app topics each week's focus (RG.tt.PLAN) covers, so a self-study period can start a lesson on the right topic.
@@ -2843,6 +2857,7 @@ const itemMins = (it) => (it.start && it.end && /:/.test(it.end) ? toMin(it.end)
 
 const LIVE_HOW = ['Camera on. Take Cornell notes: questions in the left column, notes on the right.', 'Straight after: 2 minutes writing a 3-line summary of what you learned.'];
 const LIVE_DESC = {
+  Y10: 'Optional for Y11s: the Y10 class covers core GCSE content, so treat it as revision. Note any gaps for your English self-study.',
   M: 'Your next Maths self-study period practises whatever this lesson covered. Swap it in for the plan topic if they differ.',
   S: 'If the lesson covered a different topic from the plan, use your next Science period for that lesson\'s topic.',
 };
@@ -2863,7 +2878,7 @@ function ttDay(d) {
   if (dow === 0) { add({ id: 'rest', kind: 'rest', title: 'Sunday: day off', desc: 'Your brain consolidates memory when you sleep and switch off. Optional: 10 minutes of German vocab.' }); return day; }
   if (dow === 6) return saturday(d, day, ph);
 
-  day.noLive = !!(hol || ph.p === 'x' || state.noLive[d]);
+  day.noLive = !!(hol || ph.p === 'x' || state.noLive[d] || TT.NOLIVE.some(([a, b]) => d >= a && d <= b));
   day.half = !!((hol || ph.p === 'x') && ph.p !== 3); // half terms + Christmas catch-up: mornings only
   add({ id: 'anki', kind: 'anki', start: '08:00', end: '08:15', title: 'Anki warm-up', sid: null,
     how: ['Open Anki and do each subject deck in turn: German, History, Science, Maths, English Literature, English Language. Click the subject itself, not a sub-deck, so new cards follow the plan week by week.', 'About 39 new cards a day in total, plus reviews. Say each answer out loud before you flip.'], links: ['anki'] });
@@ -2881,7 +2896,7 @@ function ttDay(d) {
       const k = code.slice(2);
       if (day.noLive) { const rep = typeof TT.HOLI[k] === 'object' ? TT.HOLI[k][dow] : TT.HOLI[k]; add(selfItem('p' + i, rep, ph, start, end, { replaces: TT.LIVE[k].name })); return; }
       const lv = TT.LIVE[k];
-      add({ id: 'p' + i, kind: 'live', sid: lv.s, start, end, title: lv.name, how: LIVE_HOW,
+      add({ id: 'p' + i, kind: 'live', sid: lv.s, start, end, title: lv.name, url: lv.url, how: LIVE_HOW,
         desc: LIVE_DESC[k] || 'English lessons cover Language and Literature. Note which text or question type they used.' });
       return;
     }
@@ -3239,6 +3254,7 @@ function itemBody(it, d, seenVid, canStart) {
   if (it.skipped) h += `<p class="small muted">This replaces ${esc(it.skipped.replace(' (not attending)', ''))}, which you don't attend.</p>`;
   if (it.pickable) h += pickLine(it, d, canStart);
   if (it.desc) h += `<p class="small">${esc(it.desc)}</p>`;
+  if (it.kind === 'live' && it.url) h += `<div class="row"><a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${ic('live')}Join on Teams</a></div>`;
   if (it.how && it.how.length) h += `<ol class="how">${it.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   if (it.kind === 'quiz' || it.kind === 'cards') h += `<div class="row"><button class="btn" data-variant="secondary" data-act="review" data-d="${d}" data-id="${it.id}">Review due cards (${dueCards(D.today()).length})</button></div>`;
   if (it.links && it.links.length) h += `<div class="links">${ttLinks(it.links)}</div>`;
@@ -3289,6 +3305,7 @@ function nowCard(day, pos, mins) {
   const acts = [];
   if (focusItem.pick && focusItem.done == null) acts.push(`<button class="btn" data-act="start" data-d="${d}" data-id="${focusItem.id}">${focusItem.pick.pid ? 'Start paper' : 'Start lesson'}</button>`);
   if (focusItem.kind === 'anki' || focusItem.kind === 'cards' || focusItem.kind === 'quiz') acts.push(`<button class="btn" data-act="review" data-d="${d}" data-id="${focusItem.id}">Review due cards</button>`);
+  if (focusItem.kind === 'live' && focusItem.url) acts.push(`<a class="btn" href="${esc(focusItem.url)}" target="_blank" rel="noopener">${ic('live')}Join on Teams</a>`);
   if (focusItem.kind === 'live') acts.push(`<span class="small muted">${esc(focusItem.how[0])}</span>`);
   return `<section class="now" style="${sv(focusItem.sid)}">${h}${acts.length ? `<div class="row wrap">${acts.join('')}</div>` : ''}</section>`;
 }

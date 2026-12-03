@@ -241,6 +241,7 @@ function itemBody(it, d, seenVid, canStart) {
   if (it.skipped) h += `<p class="small muted">This replaces ${esc(it.skipped.replace(' (not attending)', ''))}, which you don't attend.</p>`;
   if (it.pickable) h += pickLine(it, d, canStart);
   if (it.desc) h += `<p class="small">${esc(it.desc)}</p>`;
+  if (it.kind === 'live' && it.url) h += `<div class="row"><a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${ic('live')}Join on Teams</a></div>`;
   if (it.how && it.how.length) h += `<ol class="how">${it.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   if (it.kind === 'quiz' || it.kind === 'cards') h += `<div class="row"><button class="btn" data-variant="secondary" data-act="review" data-d="${d}" data-id="${it.id}">Review due cards (${dueCards(D.today()).length})</button></div>`;
   if (it.links && it.links.length) h += `<div class="links">${ttLinks(it.links)}</div>`;
@@ -291,6 +292,7 @@ function nowCard(day, pos, mins) {
   const acts = [];
   if (focusItem.pick && focusItem.done == null) acts.push(`<button class="btn" data-act="start" data-d="${d}" data-id="${focusItem.id}">${focusItem.pick.pid ? 'Start paper' : 'Start lesson'}</button>`);
   if (focusItem.kind === 'anki' || focusItem.kind === 'cards' || focusItem.kind === 'quiz') acts.push(`<button class="btn" data-act="review" data-d="${d}" data-id="${focusItem.id}">Review due cards</button>`);
+  if (focusItem.kind === 'live' && focusItem.url) acts.push(`<a class="btn" href="${esc(focusItem.url)}" target="_blank" rel="noopener">${ic('live')}Join on Teams</a>`);
   if (focusItem.kind === 'live') acts.push(`<span class="small muted">${esc(focusItem.how[0])}</span>`);
   return `<section class="now" style="${sv(focusItem.sid)}">${h}${acts.length ? `<div class="row wrap">${acts.join('')}</div>` : ''}</section>`;
 }

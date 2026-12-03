@@ -51,6 +51,7 @@ const itemMins = (it) => (it.start && it.end && /:/.test(it.end) ? toMin(it.end)
 
 const LIVE_HOW = ['Camera on. Take Cornell notes: questions in the left column, notes on the right.', 'Straight after: 2 minutes writing a 3-line summary of what you learned.'];
 const LIVE_DESC = {
+  Y10: 'Optional for Y11s: the Y10 class covers core GCSE content, so treat it as revision. Note any gaps for your English self-study.',
   M: 'Your next Maths self-study period practises whatever this lesson covered. Swap it in for the plan topic if they differ.',
   S: 'If the lesson covered a different topic from the plan, use your next Science period for that lesson\'s topic.',
 };
@@ -71,7 +72,7 @@ function ttDay(d) {
   if (dow === 0) { add({ id: 'rest', kind: 'rest', title: 'Sunday: day off', desc: 'Your brain consolidates memory when you sleep and switch off. Optional: 10 minutes of German vocab.' }); return day; }
   if (dow === 6) return saturday(d, day, ph);
 
-  day.noLive = !!(hol || ph.p === 'x' || state.noLive[d]);
+  day.noLive = !!(hol || ph.p === 'x' || state.noLive[d] || TT.NOLIVE.some(([a, b]) => d >= a && d <= b));
   day.half = !!((hol || ph.p === 'x') && ph.p !== 3); // half terms + Christmas catch-up: mornings only
   add({ id: 'anki', kind: 'anki', start: '08:00', end: '08:15', title: 'Anki warm-up', sid: null,
     how: ['Open Anki and do each subject deck in turn: German, History, Science, Maths, English Literature, English Language. Click the subject itself, not a sub-deck, so new cards follow the plan week by week.', 'About 39 new cards a day in total, plus reviews. Say each answer out loud before you flip.'], links: ['anki'] });
@@ -89,7 +90,7 @@ function ttDay(d) {
       const k = code.slice(2);
       if (day.noLive) { const rep = typeof TT.HOLI[k] === 'object' ? TT.HOLI[k][dow] : TT.HOLI[k]; add(selfItem('p' + i, rep, ph, start, end, { replaces: TT.LIVE[k].name })); return; }
       const lv = TT.LIVE[k];
-      add({ id: 'p' + i, kind: 'live', sid: lv.s, start, end, title: lv.name, how: LIVE_HOW,
+      add({ id: 'p' + i, kind: 'live', sid: lv.s, start, end, title: lv.name, url: lv.url, how: LIVE_HOW,
         desc: LIVE_DESC[k] || 'English lessons cover Language and Literature. Note which text or question type they used.' });
       return;
     }

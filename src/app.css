@@ -22,8 +22,8 @@ html{color-scheme:light}
 html,body{background:var(--background);color:var(--foreground)}
 body{margin:0;font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-underline-offset:3px}
-p a,li a,.note a{color:var(--foreground);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 35%,transparent)}
+a:not(.btn){color:inherit;text-underline-offset:3px}
+:is(p,li,.note) a:not(.btn){color:var(--foreground);text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 35%,transparent)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.012em;text-wrap:balance;line-height:1.2}
 h1{font-size:1.75rem} h2{font-size:1.15rem} h3{font-size:1.02rem}

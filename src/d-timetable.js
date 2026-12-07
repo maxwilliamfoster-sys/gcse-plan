@@ -54,9 +54,9 @@ const L = {
   anki:['Anki: your six subject decks (AnkiWeb for phone sync)','https://ankiweb.net/']
 };
 // Online school Autumn 2 timetable (2 Nov – 11 Dec 2026). ELAC is not attended (see SKIPPED).
-// One-to-one lessons: History Mon 14:15 (takes Y11 English's slot) and Tue 08:15, German Fri 09:45.
+// One-to-one lessons: History Mon 13:30 and Tue 08:15, German Fri 09:45.
 const WEEK = {
-  1:['hist','german','L:Y10','L:M','L:S','maths','L:H1','englang'],
+  1:['hist','german','L:Y10','L:M','L:S','L:H1','L:E','maths'],
   2:['L:H1','englit','L:Y10','L:M','L:S','hist','L:E','german'],
   3:['science','hist','L:ESS','maths','german','L:WRI','englit','science'],
   4:['hist','science','L:Y10','L:M','L:S','maths','L:E','englang'],

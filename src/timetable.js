@@ -54,6 +54,8 @@ const LIVE_DESC = {
   Y10: 'Optional for Y11s: the Y10 class covers core GCSE content, so treat it as revision. Note any gaps for your English self-study.',
   M: 'Your next Maths self-study period practises whatever this lesson covered. Swap it in for the plan topic if they differ.',
   S: 'If the lesson covered a different topic from the plan, use your next Science period for that lesson\'s topic.',
+  H1: 'One-to-one: bring your questions and any History answers you want checked. Write down the feedback and redo one answer in your next History period.',
+  G1: 'One-to-one: the best time to practise speaking. Bring a role-play or photo card to do out loud, plus any grammar you\'re stuck on.',
 };
 const SAT_PAPER = { maths: 'a Maths past paper (Paper 1, 2 or 3)', science: 'a Science paper (alternate Biology, Chemistry, Physics)', hist: 'an OCR J410 paper section',
   german: 'a German Listening + Reading sample paper', englit: 'a Literature section (one essay per 45 min)', englang: 'a Language Section A or Q5' };

@@ -54,12 +54,13 @@ const L = {
   anki:['Anki: your six subject decks (AnkiWeb for phone sync)','https://ankiweb.net/']
 };
 // Online school Autumn 2 timetable (2 Nov – 11 Dec 2026). ELAC is not attended (see SKIPPED).
+// One-to-one lessons: History Mon 14:15 (takes Y11 English's slot) and Tue 08:15, German Fri 09:45.
 const WEEK = {
-  1:['hist','german','L:Y10','L:M','L:S','maths','L:E','hist'],
-  2:['german','englit','L:Y10','L:M','L:S','hist','L:E','german'],
+  1:['hist','german','L:Y10','L:M','L:S','maths','L:H1','englang'],
+  2:['L:H1','englit','L:Y10','L:M','L:S','hist','L:E','german'],
   3:['science','hist','L:ESS','maths','german','L:WRI','englit','science'],
   4:['hist','science','L:Y10','L:M','L:S','maths','L:E','englang'],
-  5:['englit','hist','german','science','maths','L:E','QUIZ','englang']
+  5:['englit','hist','L:G1','science','maths','L:E','QUIZ','englang']
 };
 // Teams join links from the Autumn 2 timetable PDF. Y10 and Y11 English share one link.
 const TEAMS = 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_';
@@ -77,10 +78,12 @@ const LIVE = {
   E:{s:'englang', name:'Y11 English (online lesson)', url:JOIN.english},
   Y10:{s:'englang', name:'Y10 English (online lesson, revision)', url:JOIN.english},
   ESS:{s:'englang', name:'English Essentials (online lesson)', url:JOIN.essentials},
-  WRI:{s:'englang', name:'KS4 Writing (online lesson)'}
+  WRI:{s:'englang', name:'KS4 Writing (online lesson)'},
+  H1:{s:'hist', name:'History one-to-one (online lesson)'},
+  G1:{s:'german', name:'German one-to-one (online lesson)'}
 };
 // Holiday replacement when there are no live lessons.
-const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, Y10:{1:'science',2:'englit',4:'german'}, ESS:'englang', WRI:'englang'};
+const HOLI = {M:'maths', S:'science', E:{1:'englit',2:'englang',3:'englit',4:'englit',5:'englang'}, Y10:{1:'science',2:'englit',4:'german'}, ESS:'englang', WRI:'englang', H1:'hist', G1:'german'};
 // Weekdays outside the Christmas holiday when the online school has no lessons (Autumn 2 ends 11 Dec).
 const NOLIVE = [['2026-12-12', '2026-12-18']];
 const BLOCK_TIMES = [['08:15','09:00'],['09:00','09:45'],['09:45','10:30'],['11:00','11:45'],['11:45','12:30'],['13:30','14:15'],['14:15','15:00'],['15:15','16:00']];

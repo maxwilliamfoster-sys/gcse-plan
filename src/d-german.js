@@ -22,6 +22,15 @@ RG.subjects.push({
     'Dictation: know the German sound–spelling rules (ei = "eye", ie = "ee", w = "v", v = "f", sch, ch, ß, umlauts).',
     'Translation: translate every word, check verb position and tense, and don\'t leave blanks.'
   ],
+  blooket: [
+    ['8662 vocab Theme 1', 'https://dashboard.blooket.com/set/67adcf33c405b5ed8c4838ce'],
+    ['8662 vocab Theme 2', 'https://dashboard.blooket.com/set/67add21ac405b5ed8c4838f6'],
+    ['8662 vocab Theme 3', 'https://dashboard.blooket.com/set/67add4252f4c058d231fb26d'],
+    ['8662 all nouns', 'https://dashboard.blooket.com/set/68f8b72ff96615356f1dffbc'],
+    ['Modal verbs', 'https://dashboard.blooket.com/set/636d467486499cae941449b6'],
+    ['Verbs', 'https://dashboard.blooket.com/set/6036340d2afc41001003c498'],
+    ['Connectives', 'https://dashboard.blooket.com/set/622750b84a9a914f2a2e90c9']
+  ],
   resources: [
     ['AQA 8662 spec, vocabulary list & sample papers', 'https://www.aqa.org.uk/subjects/german/gcse/german-8662'],
     ['BBC Bitesize GCSE German', 'https://www.bbc.co.uk/bitesize/levels/z98jmp3']

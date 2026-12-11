@@ -481,6 +481,7 @@ function subjRevise(s) {
   const seen = new Set(), links = [[`Official ${s.board} ${s.spec} specification`, SPEC_PDF[s.id]]].concat((g ? g.ln : []).filter((k) => k !== 'app' && TT.LINKS[k]).map((k) => TT.LINKS[k]), s.resources)
     .filter((x) => !seen.has(x[1]) && seen.add(x[1]));
   h += `<section class="sect"><h2>Free resources</h2><div class="links col">${links.map((x) => extLink(x[0], x[1])).join('')}${s.id === 'german' ? '<a class="xlink" href="#/practice/decks?s=german">Practice decks in this app</a>' : ''}</div></section>`;
+  if (s.blooket && s.blooket.length) h += `<section class="sect"><h2>Blooket quizzes <span class="muted num small">${s.blooket.length}</span></h2><p class="small muted">Checked for ${esc(s.board)} ${esc(s.spec)}. All are saved in your Blooket favourites. Play solo for quick retrieval practice.</p><div class="links">${s.blooket.map((x) => extLink(x[0], x[1])).join('')}</div></section>`;
   if (g) {
     const ticks = state.ticks[s.id] || {}, n = g.topics.filter((_, i) => ticks[i]).length;
     h += `<section class="sect"><h2>Spec checklist <span class="muted num small">${n} of ${g.topics.length}</span></h2><p class="small muted">Tick a topic once you can blurt it from memory and score 70% or more on exam questions.</p>

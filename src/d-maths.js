@@ -22,6 +22,19 @@ RG.subjects.push({
     'Non-calc: practise written multiplication, division and fraction arithmetic until automatic.',
     'Stuck? Write down anything you know (a formula, a labelled diagram). Then move on and come back.'
   ],
+  blooket: [
+    ['Formulae to learn (Higher, Edexcel)', 'https://dashboard.blooket.com/set/65525debb0f5804754353654'],
+    ['Formulae (Higher tier)', 'https://dashboard.blooket.com/set/6006e6a78bbe3d00044a5329'],
+    ['GCSE Maths Higher — mixed (285 q)', 'https://dashboard.blooket.com/set/62b2fff43769831e7e05b69e'],
+    ['Higher — Algebra', 'https://dashboard.blooket.com/set/62559f9463fe7e229374f804'],
+    ['Higher — Geometry', 'https://dashboard.blooket.com/set/625fbb0c57f25b68fc7ba078'],
+    ['Identifying graphs', 'https://dashboard.blooket.com/set/62041298b84406a2c67d3238'],
+    ['Higher non-calculator revision', 'https://dashboard.blooket.com/set/6a310b86e359baddda0b6544'],
+    ['Circle theorems', 'https://dashboard.blooket.com/set/60643a209b474200241a63bd'],
+    ['Circle theorems (set 2)', 'https://dashboard.blooket.com/set/61a96d33445d363f5747335a'],
+    ['Vectors', 'https://dashboard.blooket.com/set/60734e12e6894a001bcccab0'],
+    ['Ratio and proportion', 'https://dashboard.blooket.com/set/63807799e71de2d9a84a544e']
+  ],
   resources: [
     ['Corbettmaths 5-a-day (daily practice)', 'https://corbettmaths.com/5-a-day/gcse/'],
     ['Physics & Maths Tutor (questions by topic)', 'https://www.physicsandmathstutor.com/'],

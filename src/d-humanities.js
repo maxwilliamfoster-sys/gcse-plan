@@ -21,6 +21,27 @@ RG.subjects.push({
     '"How far do you agree": argue both sides with specific evidence, then give a clear judgement with a criterion (e.g. most long-lasting effect).',
     'Use precise dates, names and statistics — examiners reward specific knowledge.'
   ],
+  blooket: [
+    ['League of Nations', 'https://dashboard.blooket.com/set/6064e28a44c4ac001b6883d3'],
+    ['Treaty of Versailles + League', 'https://dashboard.blooket.com/set/61e76d5339b407c6b7adae26'],
+    ['Appeasement', 'https://dashboard.blooket.com/set/6387662d5078b4fd243b7989'],
+    ['Cold War 1945–72', 'https://dashboard.blooket.com/set/6461f701e7149db219885171'],
+    ['Cold War', 'https://dashboard.blooket.com/set/6549249d44683dce061bef26'],
+    ['Cold War (106 q)', 'https://dashboard.blooket.com/set/60a4e4b0576e9d0028c09893'],
+    ['USA 1919–1941', 'https://dashboard.blooket.com/set/62b524f75822a9e4bbbc41b3'],
+    ['Migration 800–1500', 'https://dashboard.blooket.com/set/63e1235b95fabc46dbd14442'],
+    ['Medieval migration', 'https://dashboard.blooket.com/set/61baf93c3dd26d27af18bf04'],
+    ['Early modern migration 1500–1750', 'https://dashboard.blooket.com/set/5fd92c733b67510004e9c58d'],
+    ['Migration 1900–2010', 'https://dashboard.blooket.com/set/62554bf5cafd42b02e4bdec9'],
+    ['Recent migration', 'https://dashboard.blooket.com/set/64ac76fcf92cd5278c1209e5'],
+    ['Impact of Empire overview', 'https://dashboard.blooket.com/set/6183c74a14e63cb9e713684e'],
+    ['Impact of Empire revision', 'https://dashboard.blooket.com/set/61ad0fc3e44a330b5570b4a6'],
+    ['Impact of Empire revision 2', 'https://dashboard.blooket.com/set/60d047f5dd4818001bc90bbb'],
+    ['Empire: British Isles', 'https://dashboard.blooket.com/set/60a37edbcdf764001d7240c8'],
+    ['Empire: Glorious Revolution + Ireland', 'https://dashboard.blooket.com/set/6171600b69d3f10036be9e2e'],
+    ['Spitalfields chronology', 'https://dashboard.blooket.com/set/60dad87454bc6e00216090cf'],
+    ['Spitalfields recall', 'https://dashboard.blooket.com/set/60815ae633e8c50021339dfe']
+  ],
   resources: [
     ['OCR J410 specification & past papers', 'https://www.ocr.org.uk/qualifications/gcse/history-a-explaining-the-modern-world-j410-from-2016/'],
     ['OCR past paper finder', 'https://www.ocr.org.uk/qualifications/past-paper-finder/']

@@ -19,6 +19,14 @@ RG.subjects.push({
     'Use short embedded quotations, then zoom in on a single word and its effect.',
     'Leave 5 minutes to proofread Q5: 16 of its 40 marks are for technical accuracy.'
   ],
+  blooket: [
+    ['AQA English Language overview', 'https://dashboard.blooket.com/set/600589ef54c9de00048632d2'],
+    ['Paper 1 (set A)', 'https://dashboard.blooket.com/set/63679d4392b135f9062a7361'],
+    ['Paper 1 (set B)', 'https://dashboard.blooket.com/set/663dfdd7d93c1e4415477e9c'],
+    ['Paper 2 (set A)', 'https://dashboard.blooket.com/set/60cba2c72282cf0021a80873'],
+    ['Paper 2 (set B)', 'https://dashboard.blooket.com/set/66432f31c671f7c7db220842'],
+    ['Language techniques', 'https://dashboard.blooket.com/set/64e67c0fbbd9076b817a8058']
+  ],
   resources: [
     ['AQA 8700 spec, past papers & mark schemes', 'https://www.aqa.org.uk/subjects/english/gcse/english-language-8700'],
     ['BBC Bitesize GCSE English Language', 'https://www.bbc.co.uk/bitesize/levels/z98jmp3']
@@ -114,6 +122,21 @@ RG.subjects.push({
     'In extract questions, start with the extract and then range across the whole text. You need both to reach the top bands.',
     'In the anthology comparison, compare in every paragraph (whereas, similarly) and compare methods, not just themes.',
     'SPaG (AO4) is 4 marks each on Romeo and Juliet and An Inspector Calls. Proofread those two answers.'
+  ],
+  blooket: [
+    ['An Inspector Calls', 'https://dashboard.blooket.com/set/60b21fc432f345001b15841e'],
+    ['An Inspector Calls (set 2)', 'https://dashboard.blooket.com/set/628c9783894bd88d302c0790'],
+    ['An Inspector Calls quotes', 'https://dashboard.blooket.com/set/62050dfd1c5e19d03f2a7087'],
+    ['Jekyll and Hyde', 'https://dashboard.blooket.com/set/634c3064a5a5e78df60ce8a8'],
+    ['Jekyll and Hyde (set 2)', 'https://dashboard.blooket.com/set/641f652acd3a55b5f2ea0c8b'],
+    ['Jekyll and Hyde quotes', 'https://dashboard.blooket.com/set/61a26b2c14e38ea8fb5a3543'],
+    ['Romeo and Juliet quotes', 'https://dashboard.blooket.com/set/6602fb77d7e7f035a151e100'],
+    ['Romeo and Juliet quotes (set 2)', 'https://dashboard.blooket.com/set/626f165d4d9ef8645fe48823'],
+    ['Romeo and Juliet Act 1 plot', 'https://dashboard.blooket.com/set/624d99a2c894be30b596ac25'],
+    ['Power and Conflict (114 q)', 'https://dashboard.blooket.com/set/614454646fcd83002aa41a93'],
+    ['AQA Power and Conflict', 'https://dashboard.blooket.com/set/624059e05058f3252fa952cf'],
+    ['Power and Conflict poetry', 'https://dashboard.blooket.com/set/5fd0e1af2d894a0004c11b68'],
+    ['Power and Conflict quotes', 'https://dashboard.blooket.com/set/640a12784e6d3ad8ef0c23ab']
   ],
   resources: [
     ['AQA 8702 specification', 'https://www.aqa.org.uk/subjects/english/gcse/english-8702/specification'],

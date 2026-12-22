@@ -113,6 +113,7 @@ function prune() {
 function save() {
   state.at = Date.now(); prune(); writeLocal();
   clearTimeout(saveTimer); saveTimer = setTimeout(pushCloud, 1200);
+  if (typeof dockLater === 'function' && dock.on) dockLater(300); // the desk dock's Study tab (dock.js)
 }
 function saveQuiet() { prune(); writeLocal(); }
 async function pushCloud() {

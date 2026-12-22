@@ -22,7 +22,7 @@ css = (src / 'vendor' / 'basecoat.css').read_text(encoding='utf8') + '\n' + (src
 DATA = ['d-maths.js', 'd-science.js', 'd-english.js', 'd-humanities.js', 'd-german.js', 'd-specref.js', 'd-given.js', 'd-vocab.js', 'd-decks.js', 'd-timetable.js', 'd-focus.js', 'd-videos.js']
 data = '\n'.join((src / f).read_text(encoding='utf8') for f in DATA)
 # engine (planner, sync, data model) + bell-time timetable + UI layer
-app = '\n'.join((src / f).read_text(encoding='utf8') for f in ['app.js', 'timetable.js', 'ui.js'])
+app = '\n'.join((src / f).read_text(encoding='utf8') for f in ['app.js', 'timetable.js', 'ui.js', 'dock.js'])
 frag = shell.replace('/*CSS*/', css).replace('/*DATA*/', data).replace('/*APP*/', app)
 
 # Claude artifact build (fragment — the artifact host adds <html>/<head>)

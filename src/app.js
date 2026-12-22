@@ -213,6 +213,7 @@ async function authDo(kind) {
 }
 async function authSignOut() {
   const A = window.RGAuth; if (!A) return;
+  dockSet(false); // the desk dock link goes with the account
   disconnectBackend();
   try { await A.signOut(); } catch (e) { /* ignore */ }
   // your progress is safe in your account; clear this device's copy

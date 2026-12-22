@@ -560,7 +560,8 @@ function viewSettings() {
   h += `<section class="sect"><h2>Look and sound</h2><div class="panel">
     ${field('Theme', '', `<select class="select" data-theme-pick aria-label="Theme">${[['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<option value="${v}" ${(s.theme || 'system') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
     ${field('Sound effects', 'A chime when you get things right', `<input type="checkbox" class="input" role="switch" data-sound ${s.sound !== false ? 'checked' : ''} aria-label="Sound effects">`)}
-    ${field('Type German answers', 'In practice decks, type the word instead of flipping', `<input type="checkbox" class="input" role="switch" data-typemode ${typeOn() ? 'checked' : ''} aria-label="Type German answers">`)}</div></section>`;
+    ${field('Type German answers', 'In practice decks, type the word instead of flipping', `<input type="checkbox" class="input" role="switch" data-typemode ${typeOn() ? 'checked' : ''} aria-label="Type German answers">`)}
+    ${dock.on ? field('Fire Dock link', 'Shares progress with the dock on this PC. To turn it back on, press Start on your phone', '<input type="checkbox" class="input" role="switch" data-dock checked aria-label="Fire Dock link">') : ''}</div></section>`;
   h += `<section class="sect"><h2>Tiers</h2><div class="panel">${['maths', 'science', 'german'].map((id) => field(esc(SUBJ[id].name), 'Higher-only topics hide on Foundation',
     `<select class="select" data-tier="${id}" aria-label="${esc(SUBJ[id].name)} tier"><option value="H" ${s.tiers[id] !== 'F' ? 'selected' : ''}>Higher</option><option value="F" ${s.tiers[id] === 'F' ? 'selected' : ''}>Foundation</option></select>`)).join('')}</div></section>`;
   h += `<section class="sect"><h2>Dates</h2><p class="small muted">Mock and holiday dates are estimates. Change them when your online school confirms them.</p><div class="panel">`;
@@ -1271,6 +1272,7 @@ document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.dataset.themePick != null) { state.settings.theme = el.value; applyTheme(); save(); return; }
   if (el.dataset.typemode != null) { state.settings.typeMode = el.checked; save(); render(); return; }
+  if (el.dataset.dock != null) { dockSet(false); render(); toast('Fire Dock link turned off'); return; }
   if (el.dataset.sound != null) { state.settings.sound = el.checked; save(); if (el.checked) Sound.correct(); return; }
   if (el.dataset.tick) { const t = state.ticks[el.dataset.tick] || (state.ticks[el.dataset.tick] = {}); t[el.dataset.i] = el.checked; save(); render(); return; }
   if (el.dataset.tier) { state.settings.tiers[el.dataset.tier] = el.value; afterSettings(); }
@@ -1332,3 +1334,4 @@ function boot() {
   setInterval(() => { if (sess) return; if (D.today() !== day) { day = D.today(); render(); } else refreshNow(); }, 60000);
 }
 boot();
+dockBoot();
